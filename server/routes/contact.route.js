@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Contact = require('../models/Contact.models.js');
+const Contact = require('../models/contact.models.js');
 
 // POST /api/contact
 router.post('/', async (req, res) => {

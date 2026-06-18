@@ -881,6 +881,284 @@
       </div>
    </div>
 
+
+
+<script>
+(function () {
+  'use strict';
+
+  const API_BASE    = 'http://localhost:5000/api/about';
+  const STATIC_BASE = 'http://localhost:5000';
+
+  // ── Boot ─────────────────────────────────────────────────
+  async function init() {
+    try {
+      const res  = await fetch(API_BASE);
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      render(json.data);
+    } catch (err) {
+      console.warn('[About] Could not load data:', err.message);
+      // Page still shows static HTML as fallback
+    }
+  }
+
+  // ── Master render ─────────────────────────────────────────
+  function render(d) {
+    renderHero(d);
+    renderInfoText(d);
+    renderPersonalInfo(d);
+    renderSkills(d);
+    renderStats(d);
+    renderCapsuleTags(d);
+  }
+
+  // ── 1. Hero ───────────────────────────────────────────────
+  function renderHero(d) {
+    // CV button
+    if (d.cvUrl) {
+      const cvBtn = document.querySelector('.ab-hero__btn-box a');
+      if (cvBtn) cvBtn.href = d.cvUrl;
+    }
+
+    // Hero image (only replace if one was uploaded via admin)
+    if (d.heroImage) {
+      const heroImg = document.querySelector('.ab-hero__big-img img');
+      if (heroImg) {
+        heroImg.src = `${STATIC_BASE}${d.heroImage}`;
+        heroImg.alt = 'Mega Ifiok';
+      }
+    }
+  }
+
+  // ── 2. Big info paragraph ─────────────────────────────────
+  function renderInfoText(d) {
+    const wrap = document.querySelector('.ab-info__text > div');
+    if (!wrap) return;
+
+    const services = d.services || [];
+    if (!services.length && !d.headline) return;
+
+    // Build the service links preserving the hover-reveal classes
+    const serviceLinksHTML = services.map((s, i) => {
+      let sep = '';
+      if (i < services.length - 2) sep = ',';
+      else if (i === services.length - 2) sep = ' &';
+
+      return `<a class="tp-hover-reveal-item" href="#">
+        ${esc(s)}<span></span>
+      </a>${sep}`;
+    }).join('\n');
+
+    // Headline falls back to static text if empty
+    const headlineText = d.headline
+      ? esc(d.headline)
+      : `I'm Mega <span class="line"></span> a highly rated developer based in Nigeria.`;
+
+    wrap.innerHTML = `
+      ${headlineText}
+      ${serviceLinksHTML}
+    `;
+  }
+
+  // ── 3. Personal info (email, phone, description) ──────────
+  function renderPersonalInfo(d) {
+    // Description paragraph
+    if (d.personalInfoText) {
+      const descEl = document.querySelector('.ab-personal-info__left-content p');
+      if (descEl) descEl.textContent = d.personalInfoText;
+    }
+
+    // Email link
+    if (d.email) {
+      const emailEl = document.querySelector(
+        '.ab-personal-info__left-content a[href^="mailto"]'
+      );
+      if (emailEl) {
+        emailEl.href        = `mailto:${d.email}`;
+        emailEl.textContent = d.email;
+      }
+    }
+
+    // Phone link — preserve the whatsapp icon <img> inside the <a>
+    if (d.phone) {
+      const phoneEl = document.querySelector(
+        '.ab-personal-info__left-content a[href^="tel"]'
+      );
+      if (phoneEl) {
+        phoneEl.href = `tel:${d.phone.replace(/\s+/g, '')}`;
+
+        // Find existing text node and update it, keeping the <img> intact
+        const textNode = Array.from(phoneEl.childNodes)
+          .find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+
+        if (textNode) {
+          textNode.textContent = ` ${d.phone}`;
+        } else {
+          // No text node found — append one after the <span><img></span>
+          phoneEl.append(document.createTextNode(` ${d.phone}`));
+        }
+      }
+    }
+  }
+
+  // ── 4. Skill progress bars ────────────────────────────────
+  function renderSkills(d) {
+    const wrap = document.querySelector('.p-progress-bar-wrap');
+    if (!wrap) return;
+
+    const skills = d.skills || [];
+
+    // If no skills saved yet, keep the static HTML as-is
+    if (!skills.length) {
+      animateBars(wrap.querySelectorAll('.progress-bar[data-width]'));
+      return;
+    }
+
+    // Sort by order field
+    const sorted = [...skills].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+    wrap.innerHTML = sorted.map((s, i) => `
+      <div class="tp-progress-bar-item">
+        <label>${esc(s.label)}</label>
+        <div class="tp-progress-bar">
+          <div class="progress">
+            <div
+              class="progress-bar"
+              role="progressbar"
+              data-width="${s.percentage}%"
+              aria-valuenow="${s.percentage}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              style="width: 0%; transition: width 1.8s cubic-bezier(0.25,0.46,0.45,0.94);"
+            >
+              <span>${s.percentage}%</span>
+            </div>
+          </div>
+        </div>
+      </div>`
+    ).join('');
+
+    animateBars(wrap.querySelectorAll('.progress-bar[data-width]'));
+  }
+
+  // Trigger bar animation when scrolled into view
+  function animateBars(bars) {
+    if (!bars.length) return;
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const bar = entry.target;
+            // Small delay so the transition is visible
+            setTimeout(() => {
+              bar.style.width = bar.getAttribute('data-width');
+            }, 150);
+            io.unobserve(bar);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      bars.forEach(bar => {
+        // Make sure width starts at 0 so animation plays
+        bar.style.width      = '0%';
+        bar.style.transition = 'width 1.8s cubic-bezier(0.25,0.46,0.45,0.94)';
+        io.observe(bar);
+      });
+
+    } else {
+      // Fallback — no animation, just set width
+      bars.forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+    }
+  }
+
+  // ── 5. Fun-fact counters ──────────────────────────────────
+  function renderStats(d) {
+    if (!d.stats) return;
+
+    const counters = document.querySelectorAll('.ab-funfact__item');
+    const values   = [
+      d.stats.projectsCompleted,
+      d.stats.yearsExperience,
+      d.stats.clientSatisfaction,
+    ];
+
+    counters.forEach((item, i) => {
+      const el = item.querySelector('.purecounter');
+      if (!el || values[i] === undefined) return;
+
+      // Update the end value the purecounter plugin reads
+      el.setAttribute('data-purecounter-end', values[i]);
+      // Reset so the counter re-animates
+      el.textContent = '0';
+    });
+
+    // Re-run purecounter so it picks up the new end values
+    if (typeof PureCounter !== 'undefined') {
+      new PureCounter();
+    }
+  }
+
+  // ── 6. Floating capsule tags ──────────────────────────────
+  function renderCapsuleTags(d) {
+    const wrapper = document.querySelector('.tp-services-capsule-item-wrapper');
+    if (!wrapper) return;
+
+    const tags = d.capsuleTags || [];
+    if (!tags.length) return;
+
+    // Colour palette — cycles through if more tags than colours
+    const palette = [
+      { bg: '#00CC97', text: null        },
+      { bg: '#FFDB59', text: '#121212'   },
+      { bg: '#FF6B6B', text: '#fff'      },
+      { bg: '#4da6ff', text: '#fff'      },
+      { bg: '#c8f04b', text: '#121212'   },
+      { bg: '#a78bfa', text: '#fff'      },
+    ];
+
+    wrapper.innerHTML = tags.map((tag, i) => {
+      const c        = palette[i % palette.length];
+      const textAttr = c.text ? `data-text-color="${c.text}"` : '';
+      return `
+        <p data-tp-throwable-el="">
+          <span
+            class="tp-services-capsule-item"
+            data-bg-color="${c.bg}"
+            ${textAttr}
+          >${esc(tag)}</span>
+        </p>`;
+    }).join('');
+
+    // Re-initialise throwable physics if the plugin is available
+    // (the main.js plugin usually runs on DOMContentLoaded —
+    //  calling it again after we inject new DOM nodes)
+    if (window.tpThrowableInit) {
+      window.tpThrowableInit();
+    }
+  }
+
+  // ── Utility: HTML escape ──────────────────────────────────
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g,  '&amp;')
+      .replace(/</g,  '&lt;')
+      .replace(/>/g,  '&gt;')
+      .replace(/"/g,  '&quot;');
+  }
+
+  // ── Run after page is fully loaded ───────────────────────
+  // We wait for 'load' (not just DOMContentLoaded) so that
+  // purecounter and other plugins have already initialised
+  window.addEventListener('load', init);
+
+})();
+</script>
+ 
+
    <!-- JS here -->
    <script src="assets/js/vendor/jquery.js"></script>
    <script src="assets/js/bootstrap-bundle.js"></script>

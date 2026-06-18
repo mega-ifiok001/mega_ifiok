@@ -25,6 +25,380 @@
    <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <style>
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO FRONTEND STYLES
+═══════════════════════════════════════════ */
+
+/* ── Filter Bar ── */
+.portfolio-filter-bar {
+   border-bottom: 1px solid rgba(255,255,255,0.08);
+   padding-bottom: 32px;
+}
+
+.port-filter-btn {
+   background: transparent;
+   border: 1px solid rgba(255,255,255,0.12);
+   color: rgba(255,255,255,0.5);
+   padding: 8px 20px;
+   border-radius: 100px;
+   font-size: 13px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: all 0.25s ease;
+   font-family: inherit;
+   white-space: nowrap;
+}
+
+.port-filter-btn:hover {
+   border-color: rgba(255,255,255,0.35);
+   color: rgba(255,255,255,0.85);
+}
+
+.port-filter-btn.active {
+   background: #fff;
+   border-color: #fff;
+   color: #000;
+}
+
+/* dark mode aware */
+body.light-version .port-filter-btn {
+   border-color: rgba(0,0,0,0.15);
+   color: rgba(0,0,0,0.5);
+}
+
+body.light-version .port-filter-btn.active {
+   background: #111;
+   border-color: #111;
+   color: #fff;
+}
+
+/* ── Search ── */
+.port-search-wrap {
+   position: relative;
+}
+
+.port-search-input {
+   background: rgba(255,255,255,0.05);
+   border: 1px solid rgba(255,255,255,0.12);
+   border-radius: 100px;
+   color: #fff;
+   font-size: 13px;
+   padding: 8px 20px 8px 40px;
+   outline: none;
+   width: 220px;
+   transition: all 0.25s ease;
+   font-family: inherit;
+}
+
+.port-search-input::placeholder { color: rgba(255,255,255,0.3); }
+
+.port-search-input:focus {
+   border-color: rgba(255,255,255,0.35);
+   background: rgba(255,255,255,0.08);
+   width: 280px;
+}
+
+.port-search-wrap::before {
+   content: '🔍';
+   position: absolute;
+   left: 14px;
+   top: 50%;
+   transform: translateY(-50%);
+   font-size: 12px;
+   pointer-events: none;
+}
+
+body.light-version .port-search-input {
+   background: rgba(0,0,0,0.04);
+   border-color: rgba(0,0,0,0.12);
+   color: #111;
+}
+
+body.light-version .port-search-input::placeholder {
+   color: rgba(0,0,0,0.3);
+}
+
+/* ── Stats Row ── */
+.port-stats-row {
+   opacity: 0;
+   transform: translateY(12px);
+   transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.port-stats-row.visible {
+   opacity: 1;
+   transform: translateY(0);
+}
+
+.port-stat-item {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+}
+
+.port-stat-num {
+   font-size: 28px;
+   font-weight: 700;
+   line-height: 1;
+   color: #fff;
+}
+
+.port-stat-label {
+   font-size: 12px;
+   color: rgba(255,255,255,0.4);
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+}
+
+.port-stat-divider {
+   width: 1px;
+   height: 32px;
+   background: rgba(255,255,255,0.1);
+}
+
+body.light-version .port-stat-num { color: #111; }
+body.light-version .port-stat-label { color: rgba(0,0,0,0.4); }
+body.light-version .port-stat-divider { background: rgba(0,0,0,0.1); }
+
+/* ── Portfolio Cards ── */
+.tp-portfolio-item {
+   margin-bottom: 56px;
+   transition: transform 0.3s ease;
+}
+
+.tp-portfolio-thumb-img {
+   overflow: hidden;
+   border-radius: 16px;
+}
+
+.tp-portfolio-thumb-img img {
+   width: 100%;
+   height: 280px;
+   object-fit: cover;
+   border-radius: 16px;
+   transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   display: block;
+}
+
+.tp-portfolio-item:hover .tp-portfolio-thumb-img img {
+   transform: scale(1.06);
+}
+
+/* Image placeholder */
+.port-img-placeholder {
+   width: 100%;
+   height: 280px;
+   background: rgba(255,255,255,0.04);
+   border-radius: 16px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 56px;
+   color: rgba(255,255,255,0.1);
+   border: 1px dashed rgba(255,255,255,0.08);
+}
+
+body.light-version .port-img-placeholder {
+   background: rgba(0,0,0,0.04);
+   border-color: rgba(0,0,0,0.08);
+}
+
+.tp-portfolio-content { padding-top: 22px; }
+
+/* Category badge */
+.port-category-badge {
+   display: inline-block;
+   font-size: 11px;
+   font-weight: 500;
+   padding: 3px 12px;
+   border-radius: 100px;
+   background: rgba(255,255,255,0.07);
+   color: rgba(255,255,255,0.5);
+   border: 1px solid rgba(255,255,255,0.1);
+   margin-bottom: 10px;
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+}
+
+.port-category-badge.featured {
+   background: rgba(200,240,75,0.15);
+   color: #c8f04b;
+   border-color: rgba(200,240,75,0.3);
+}
+
+body.light-version .port-category-badge {
+   background: rgba(0,0,0,0.05);
+   color: rgba(0,0,0,0.4);
+   border-color: rgba(0,0,0,0.1);
+}
+
+.tp-portfolio-title {
+   font-size: 24px;
+   font-weight: 700;
+   margin-bottom: 8px;
+   line-height: 1.3;
+}
+
+.port-description {
+   font-size: 14px;
+   color: rgba(255,255,255,0.45);
+   line-height: 1.65;
+   margin-bottom: 14px;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+}
+
+body.light-version .port-description { color: rgba(0,0,0,0.45); }
+
+/* Tags */
+.port-tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin-bottom: 16px;
+}
+
+.port-tag {
+   font-size: 11px;
+   padding: 4px 10px;
+   border-radius: 100px;
+   background: rgba(255,255,255,0.05);
+   color: rgba(255,255,255,0.4);
+   border: 1px solid rgba(255,255,255,0.08);
+   transition: all 0.2s ease;
+}
+
+.port-tag:hover {
+   background: rgba(255,255,255,0.1);
+   color: rgba(255,255,255,0.7);
+}
+
+body.light-version .port-tag {
+   background: rgba(0,0,0,0.04);
+   color: rgba(0,0,0,0.4);
+   border-color: rgba(0,0,0,0.08);
+}
+
+/* Meta row */
+.tp-portfolio-meta {
+   gap: 12px;
+   margin-top: 8px;
+}
+
+.tp-portfolio-meta-count {
+   font-size: 13px;
+   color: rgba(255,255,255,0.25);
+   font-weight: 600;
+   min-width: 26px;
+}
+
+body.light-version .tp-portfolio-meta-count { color: rgba(0,0,0,0.25); }
+
+/* ── Second column offset ── */
+@media (min-width: 1200px) {
+   .col-xl-6:nth-child(2) .tp-portfolio-item-wrapper {
+      margin-top: 100px;
+   }
+}
+
+/* ── Skeleton Loader ── */
+.port-skeleton {
+   margin-bottom: 56px;
+}
+
+.skeleton-box {
+   background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.05) 25%,
+      rgba(255,255,255,0.1) 50%,
+      rgba(255,255,255,0.05) 75%
+   );
+   background-size: 200% 100%;
+   animation: shimmer 1.6s infinite;
+   border-radius: 16px;
+}
+
+body.light-version .skeleton-box {
+   background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.06) 25%,
+      rgba(0,0,0,0.1) 50%,
+      rgba(0,0,0,0.06) 75%
+   );
+   background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+   0%   { background-position: 200% 0; }
+   100% { background-position: -200% 0; }
+}
+
+.skeleton-img   { height: 280px; margin-bottom: 20px; }
+.skeleton-badge { height: 20px; width: 90px; border-radius: 100px; margin-bottom: 10px; }
+.skeleton-title { height: 28px; width: 70%; border-radius: 8px; margin-bottom: 10px; }
+.skeleton-text  { height: 14px; width: 90%; border-radius: 6px; margin-bottom: 8px; }
+.skeleton-text-sm { height: 14px; width: 55%; border-radius: 6px; }
+
+/* ── Card enter animation ── */
+.port-card-enter {
+   opacity: 0;
+   transform: translateY(30px);
+}
+
+.port-card-enter.visible {
+   opacity: 1;
+   transform: translateY(0);
+   transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* ── Empty / Error State ── */
+.port-empty-state {
+   text-align: center;
+   padding: 80px 24px;
+   color: rgba(255,255,255,0.35);
+   grid-column: 1 / -1;
+}
+
+.port-empty-icon {
+   font-size: 64px;
+   margin-bottom: 16px;
+   opacity: 0.4;
+}
+
+.port-empty-state h3 {
+   font-size: 22px;
+   color: rgba(255,255,255,0.6);
+   margin-bottom: 8px;
+}
+
+.port-empty-state p {
+   font-size: 14px;
+}
+
+body.light-version .port-empty-state { color: rgba(0,0,0,0.35); }
+body.light-version .port-empty-state h3 { color: rgba(0,0,0,0.6); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+   .portfolio-filter-bar { gap: 8px; }
+   .port-search-wrap { width: 100%; order: -1; }
+   .port-search-input { width: 100% !important; border-radius: 100px; }
+   .tp-portfolio-thumb-img img,
+   .port-img-placeholder { height: 220px; }
+   .tp-portfolio-title { font-size: 20px; }
+   .port-stat-num { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+   .tp-portfolio-thumb-img img,
+   .port-img-placeholder { height: 180px; }
+}
+</style>
+
+<style>
    .tp-portfolio-thumb-img img {
     width: 100%;
     height: 280px; /* smaller preview */
@@ -448,260 +822,74 @@
             </div>
             <!-- portfolio-slider area start -->
 
-            <!-- portfolio-inner area start -->
-            <div class="porfolio-inner__thumb-wrapper tp-portfolio-effect portfolio-list-scroll-text-animation p-relative fix  black-bg-3 pt-80 pb-50"
-               data-scrub="0.0001">
-               <div class="portfolio-list-scroll-text pb-80 d-flex align-items-center">
-                  <p>Latest Project</p>
-                  <p>Latest Project</p>
-               </div>
-               <div class="container">
-                  <div class="row grid gx-90">
-                     <div class="col-xl-6 grid-item">
+           <!-- portfolio-inner area start -->
+<div class="porfolio-inner__thumb-wrapper tp-portfolio-effect portfolio-list-scroll-text-animation p-relative fix black-bg-3 pt-80 pb-50" data-scrub="0.0001">
+   <div class="portfolio-list-scroll-text pb-80 d-flex align-items-center">
+      <p>Latest Project</p>
+      <p>Latest Project</p>
+   </div>
+   <div class="container">
 
-                        <div class="tp-portfolio-item-wrapper">
-                           <!-- portfolio item -->
-                           <div class="tp-portfolio-item mb-30">
-                              <a href="portfolio-details.html">
-                                 <div class="tp-portfolio-thumb img-1 w-img fix ">
+      <!-- Filter Bar -->
+      <div class="portfolio-filter-bar d-flex align-items-center flex-wrap gap-3 mb-60">
+         <button class="port-filter-btn active" data-filter="all">All</button>
+         <button class="port-filter-btn" data-filter="Web Development">Web development</button>
+         <button class="port-filter-btn" data-filter="Mobile App">Mobile App Development</button>
+         <button class="port-filter-btn" data-filter="Ai automation">AI Automation</button>
+         <button class="port-filter-btn" data-filter="Other">Other</button>
+         <div class="port-search-wrap ms-auto">
+            <input
+               type="text"
+               id="portSearch"
+               class="port-search-input"
+               placeholder="Search projects..."
+            />
+         </div>
+      </div>
 
-                                    <div class="tp-portfolio-thumb-img include-bg d-none"
-                                       data-background="assets/img/portfolio/techportal.png"></div>
+      <!-- Stats Row -->
+      <div class="port-stats-row d-flex align-items-center gap-4 mb-50" id="portStats">
+         <span class="port-stat-item">
+            <span class="port-stat-num" id="statTotal">0</span>
+            <span class="port-stat-label">Projects</span>
+         </span>
+         <span class="port-stat-divider"></span>
+         <span class="port-stat-item">
+            <span class="port-stat-num" id="statFeatured">0</span>
+            <span class="port-stat-label">Featured</span>
+         </span>
+         <span class="port-stat-divider"></span>
+         <span class="port-stat-item">
+            <span class="port-stat-num" id="statCategories">0</span>
+            <span class="port-stat-label">Categories</span>
+         </span>
+      </div>
 
-                                    <div class="tp-portfolio-thumb-img">
-                                       <img data-speed="0.85" src="assets/img/portfolio/techportal.png" alt="">
-                                    </div>
-                                 </div>
-                                 <div class="tp-portfolio-content">
-                                    <h3 class="tp-portfolio-title">Tech Portal Solutions</h3>
-                                    <div class="tp-portfolio-meta d-flex align-items-center">
-                                       <span class="tp-portfolio-meta-count">01</span>
-                                       <span class="tp-portfolio-meta-arrow">
-                                          <svg width="42" height="13" viewBox="0 0 42 13" fill="none"
-                                             xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M35.4889 1L41 6.33338L35.4889 11.6667" stroke="currentColor"
-                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                             <path d="M0.999998 6.33179H41" stroke="currentColor" stroke-width="1.5"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                          </svg>
-                                       </span>
-                                       <div class="tp-portfolio-meta-hover">
-                                          <span>Tech Portal Solutions</span>
-                                          <span class="tp-portfolio-meta-link">
-                                             <a href="https://techportal-web.vercel.app" class="text-white">View Project</a>
-                                          </span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </a>
-                           </div>
+      <!-- Grid -->
+      <div class="row gx-90" id="portfolioGrid">
+         <!-- Skeleton loaders injected here by JS -->
+      </div>
 
-                           <!-- portfolio item -->
-                           <div class="tp-portfolio-item mb-70">
-                              <a href="portfolio-details.html">
-                                 <div class="tp-portfolio-thumb img-4 w-img fix">
-                                    <div class="tp-portfolio-thumb-img include-bg d-none"
-                                       data-background="assets/img/portfolio/port-inner-up-4.jpg"></div>
-                                    <div class="tp-portfolio-thumb-img">
-                                       <img data-speed="0.85" src="assets/img/portfolio/rejubeefarms.png" alt="Rejubeefarms">
-                                    </div>
-                                 </div>
-                                 <div class="tp-portfolio-content">
-                                    <h3 class="tp-portfolio-title">Rejubeefarms</h3>
-                                    <!-- meta -->
-                                    <div class="tp-portfolio-meta d-flex align-items-center">
-                                       <span class="tp-portfolio-meta-count">02</span>
-                                       <span class="tp-portfolio-meta-arrow">
-                                          <svg width="42" height="13" viewBox="0 0 42 13" fill="none"
-                                             xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M35.4889 1L41 6.33338L35.4889 11.6667" stroke="currentColor"
-                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                             <path d="M0.999998 6.33179H41" stroke="currentColor" stroke-width="1.5"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                          </svg>
-                                       </span>
-                                       <div class="tp-portfolio-meta-hover">
-                                          <span>Rejubee Farms</span>
-                                          <span class="tp-portfolio-meta-link">
-                                             <a href="https://rejubeefarms.vercel.app" class="text-white">View Project</a>
-                                          </span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </a>
-                           </div>
+      <!-- Empty State -->
+      <div id="portEmpty" class="port-empty-state" style="display:none">
+         <div class="port-empty-icon">📂</div>
+         <h3>No projects found</h3>
+         <p>Try a different filter or search term.</p>
+      </div>
 
-                           <!-- portfolio item -->
-                           <div class="tp-portfolio-item mb-70">
-                              <a href="portfolio-details.html">
-                                 <div class="tp-portfolio-thumb img-1 w-img fix ">
+      <!-- Error State -->
+      <div id="portError" class="port-empty-state" style="display:none">
+         <div class="port-empty-icon">⚠️</div>
+         <h3>Could not load projects</h3>
+         <p>Make sure the server is running on port 5000.</p>
+         <button class="port-filter-btn active mt-20" onclick="PortfolioApp.load()">
+            Try Again
+         </button>
+      </div>
 
-                                    <div class="tp-portfolio-thumb-img include-bg d-none"
-                                       data-background="assets/img/portfolio/port-inner-up-5.jpg"></div>
-
-                                    <div class="tp-portfolio-thumb-img">
-                                       <img data-speed="0.85" src="assets/img/portfolio/citylocal.png" alt="City Local">
-                                    </div>
-                                 </div>
-                                 <div class="tp-portfolio-content">
-                                    <h3 class="tp-portfolio-title">City Local</h3>
-                                    <div class="tp-portfolio-meta d-flex align-items-center">
-                                       <span class="tp-portfolio-meta-count">03</span>
-                                       <span class="tp-portfolio-meta-arrow">
-                                          <svg width="42" height="13" viewBox="0 0 42 13" fill="none"
-                                             xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M35.4889 1L41 6.33338L35.4889 11.6667" stroke="currentColor"
-                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                             <path d="M0.999998 6.33179H41" stroke="currentColor" stroke-width="1.5"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                          </svg>
-                                       </span>
-                                       <div class="tp-portfolio-meta-hover">
-                                          <span>City Local</span>
-                                          <span class="tp-portfolio-meta-link">
-                                             <a href="https://citylocal-uk.vercel.app" class="text-white">View Project</a>
-                                          </span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </a>
-                           </div>
-
-                        </div>
-                     </div>
-                     <div class="col-xl-6 grid-item">
-
-                        <div class="tp-portfolio-item-wrapper">
-                           <!-- portfolio item -->
-                           <div class="tp-portfolio-item mb-70">
-                              <a href="portfolio-details.html">
-                                 <div class="tp-portfolio-thumb img-4 w-img fix ">
-
-                                    <div class="tp-portfolio-thumb-img include-bg d-none"
-                                       data-background="assets/img/portfolio/port-inner-up-2.jpg"></div>
-
-                                    <div class="tp-portfolio-thumb-img">
-                                       <img data-speed="0.85" src="assets/img/portfolio/salespaddi_waitlist.png" alt="SalesPaddi Waitlist">
-                                    </div>
-                                 </div>
-                                 <div class="tp-portfolio-content">
-                                    <h3 class="tp-portfolio-title">SalesPaddi</h3>
-                                    <div class="tp-portfolio-meta d-flex align-items-center">
-                                       <span class="tp-portfolio-meta-count">02</span>
-                                       <span class="tp-portfolio-meta-arrow">
-                                          <svg width="42" height="13" viewBox="0 0 42 13" fill="none"
-                                             xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M35.4889 1L41 6.33338L35.4889 11.6667" stroke="currentColor"
-                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                             <path d="M0.999998 6.33179H41" stroke="currentColor" stroke-width="1.5"
-                                                stroke-linecap="round" stroke-linejoin="round" />
-                                          </svg>
-                                       </span>
-                                       <div class="tp-portfolio-meta-hover">
-                                          <span>SalesPaddi Waitlist</span>
-                                          <span class="tp-portfolio-meta-link">
-                                             <a href="https://salespaddi.vercel.app" class="text-white">View Project</a>
-                                          </span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </a>
-                           </div>
-
-
-                        </div>
-                     </div>
-                     <div class="col-xl-6 grid-item d-none">
-                        <div class="tp-portfolio-effect-item" data-scrub=".5">
-                           <div class="tp-portfolio-effect-item-parallax">
-                              <div class="porfolio-inner__item mb-85">
-                                 <div class="porfolio-inner__img mb-30">
-                                    <a href="portfolio-details.html">
-                                       <img src="assets/img/portfolio/port-inner-7.jpg" alt="">
-                                    </a>
-                                 </div>
-                                 <div class="porfolio-inner__content">
-                                    <h4 class="porfolio-inner__title-sm"><a href="portfolio-details.html">Tough Built</a></h4>
-                                    <span>04<i></i>Branding</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!-- this item has no effect -->
-                     <div class="col-xl-6 grid-item d-none">
-                        <div class="tp-portfolio-effect-items">
-                           <div class="tp-portfolio-effect-item-parallaxs">
-                              <div class="porfolio-inner__item mb-85">
-                                 <div class="porfolio-inner__img mb-30">
-                                    <a href="portfolio-details.html">
-                                       <img src="assets/img/portfolio/port-inner-5.jpg" alt="">
-                                    </a>
-                                 </div>
-                                 <div class="porfolio-inner__content">
-                                    <h4 class="porfolio-inner__title-sm"><a href="portfolio-details.html">Crisis Cleanup</a></h4>
-                                    <span>03<i></i>Branding</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-xl-6 grid-item d-none">
-                        <div class="tp-portfolio-effect-item" data-scrub=".5">
-                           <div class="tp-portfolio-effect-item-parallax">
-                              <div class="porfolio-inner__item mb-85">
-                                 <div class="porfolio-inner__img mb-30">
-                                    <a href="portfolio-details.html">
-                                       <img src="assets/img/portfolio/port-inner-8.jpg" alt="">
-                                    </a>
-                                 </div>
-                                 <div class="porfolio-inner__content">
-                                    <h4 class="porfolio-inner__title-sm"><a href="portfolio-details.html">iphone Mockup</a></h4>
-                                    <span>01<i></i>Branding</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-xl-6 grid-item d-none">
-                        <div class="tp-portfolio-effect-item" data-scrub=".75">
-                           <div class="tp-portfolio-effect-item-parallax">
-                              <div class="porfolio-inner__item mb-85">
-                                 <div class="porfolio-inner__img mb-30">
-                                    <a href="portfolio-details.html">
-                                       <img src="assets/img/portfolio/port-inner-6.jpg" alt="">
-                                    </a>
-                                 </div>
-                                 <div class="porfolio-inner__content">
-                                    <h4 class="porfolio-inner__title-sm"><a href="portfolio-details.html">Space Needle</a></h4>
-                                    <span>02<i></i>Branding</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!-- this item has no effect -->
-                     <div class="col-xl-6 grid-item d-none">
-                        <div class="tp-portfolio-effect-items">
-                           <div class="tp-portfolio-effect-item-parallaxs">
-                              <div class="porfolio-inner__item mb-85">
-                                 <div class="porfolio-inner__img mb-30">
-                                    <a href="portfolio-details.html">
-                                       <img data-speed="auto" src="assets/img/portfolio/port-inner-9.jpg" alt="">
-                                    </a>
-                                 </div>
-                                 <div class="porfolio-inner__content">
-                                    <h4 class="porfolio-inner__title-sm"><a href="portfolio-details.html">Peper Mockup</a></h4>
-                                    <span>02<i></i>Branding</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <!-- portfolio-inner area end -->
+   </div>
+</div>
+<!-- portfolio-inner area end -->
 
              <!-- brand area start -->
 <div class="ab-brand__area black-bg-3 pb-100 ab-brand__plr" style="margin-top: 3rem; gap:2rem;">
@@ -896,6 +1084,7 @@
    <script src="assets/js/animated-headline.js"></script>
    <script src="assets/js/main.js"></script>
    <script src="assets/js/tp-cursor.js"></script>
+   <script src="assets/js/project-panel.js"></script>
    
 </body>
 

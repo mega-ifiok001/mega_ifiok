@@ -26,6 +26,47 @@
    <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
+<style>
+   .modal-box {
+  position: relative;
+  width: 420px;
+  background: #0d0d0d;
+  border: 0.5px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7f77dd, #1d9e75, transparent);
+}
+.modal-dismiss {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none;
+  color: rgba(255,255,255,0.35); font-size: 18px; cursor: pointer;
+}
+.modal-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem; font-size: 28px;
+}
+.modal-icon.success { background: rgba(29,158,117,0.12); border: 1px solid rgba(29,158,117,0.3); color: #5dcaa5; }
+.modal-icon.error   { background: rgba(226,75,74,0.12);  border: 1px solid rgba(226,75,74,0.3);  color: #f09595; }
+.modal-title   { font-size: 20px; font-weight: 500; color: #fff; margin: 0 0 8px; }
+.modal-subtitle { font-size: 14px; color: rgba(255,255,255,0.45); margin: 0 0 1.75rem; line-height: 1.6; }
+.modal-action-btn {
+  padding: 10px 28px; border-radius: 8px; font-size: 14px;
+  font-weight: 500; cursor: pointer; border: 0.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06); color: #fff;
+}
+.modal-action-btn.success { background: rgba(29,158,117,0.15); border-color: rgba(29,158,117,0.35); color: #5dcaa5; }
+.modal-action-btn.error   { background: rgba(226,75,74,0.12);  border-color: rgba(226,75,74,0.3);  color: #f09595; }
+</style>
+
 <body id="body" class="tp-magic-cursor black-bg-3">
 
 
@@ -428,7 +469,7 @@
                            </div>
                         </div>
                      </div>
-                     <form id="contact-form" action="" method="POST" class="box">
+                     <form id="contact-form" action="http://localhost:5000/api/contact" method="POST" class="box">
                         <div class="row">
                            <div class="col-xl-12">
                               <div class="contact-inner__category mb-85">
@@ -500,7 +541,17 @@
                               </div>
                            </div>
                         </div>
-                        <p class="ajax-response"></p>
+
+                       <div id="contact-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
+  <div class="modal-box">
+    <button class="modal-dismiss" id="modal-close"><i class="ti ti-x"></i></button>
+    <div class="modal-icon" id="modal-icon"></div>
+    <h3 class="modal-title" id="modal-title"></h3>
+    <p class="modal-subtitle" id="modal-subtitle"></p>
+    <button class="modal-action-btn" id="modal-action"></button>
+  </div>
+</div> 
+
                      </form>
                   </div>
                </div>

@@ -1,7 +1,7 @@
 
 const PortfolioApp = (() => {
    // ── Config ─────────────────────────────────────────────
-   const API_BASE = 'http://localhost:5000/api/portfolio';
+   const API_BASE = 'https://mega-ifiok-server.onrender.com/api/portfolio';
    const DEBOUNCE_MS = 350;
 
    // ── State ──────────────────────────────────────────────

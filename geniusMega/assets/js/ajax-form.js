@@ -54,7 +54,7 @@ $(function () {
 
     $.ajax({
       type: 'POST',
-      url: 'http://localhost:5000/api/contact',
+      url: 'http:///contact',
       data: formData,
       dataType: 'json',
     })

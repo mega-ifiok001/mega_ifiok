@@ -1368,8 +1368,8 @@
 //  CONFIG
 // ═══════════════════════════════════════════════════════════
 const CFG = {
-  apiBase:    'http://localhost:5000/api/portfolio',
-  staticBase: 'http://localhost:5000',
+  apiBase:    'https://mega-ifiok-server.onrender.com/api/portfolio',
+  staticBase: 'https://mega-ifiok-server.onrender.com',
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -2039,7 +2039,7 @@ const AboutAdmin = {
 
   async load() {
     try {
-      const res  = await fetch('http://localhost:5000/api/about');
+      const res  = await fetch('https://mega-ifiok-server.onrender.com/api/about');
       const json = await res.json();
       this.data  = json.data;
       this.skills = JSON.parse(JSON.stringify(json.data.skills || []));
@@ -2066,7 +2066,7 @@ const AboutAdmin = {
 
     // Hero image preview
     if (d.heroImage) {
-      $('aboutImgPreviewSrc').src        = `http://localhost:5000${d.heroImage}`;
+      $('aboutImgPreviewSrc').src        = `https://mega-ifiok-server.onrender.com${d.heroImage}`;
       $('aboutImgPreview').style.display = 'block';
     }
 
@@ -2192,7 +2192,7 @@ const AboutAdmin = {
     if (imgFile) fd.append('heroImage', imgFile);
 
     try {
-      const res  = await fetch('http://localhost:5000/api/about', {
+      const res  = await fetch('https://mega-ifiok-server.onrender.com/api/about', {
         method:  'PATCH',
         headers: { Authorization: `Bearer ${State.token}` },
         body:    fd,
@@ -2257,7 +2257,7 @@ const MessagesAdmin = {
       </div>`;
 
     try {
-      const res  = await fetch('http://localhost:5000/api/contact', {
+      const res  = await fetch('https://mega-ifiok-server.onrender.com/api/contact', {
         headers: { Authorization: `Bearer ${State.token}` },
       });
       const json = await res.json();
@@ -2422,7 +2422,7 @@ const MessagesAdmin = {
 
   async updateStatus(id, status) {
     try {
-      const res  = await fetch(`http://localhost:5000/api/contact/${id}/status`, {
+      const res  = await fetch(`https://mega-ifiok-server.onrender.com/api/contact/${id}/status`, {
         method:  'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -2453,7 +2453,7 @@ const MessagesAdmin = {
 
   async confirmDelete(id) {
     try {
-      const res  = await fetch(`http://localhost:5000/api/contact/${id}`, {
+      const res  = await fetch(`https://mega-ifiok-server.onrender.com/api/contact/${id}`, {
         method:  'DELETE',
         headers: { Authorization: `Bearer ${State.token}` },
       });
